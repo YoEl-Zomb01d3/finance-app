@@ -23,5 +23,7 @@ QT_PLUGINS="$("${QMAKE:-qmake6}" -query QT_INSTALL_PLUGINS 2>/dev/null || qmake 
 for d in wayland-graphics-integration-client wayland-decoration-client wayland-shell-integration; do
   [ -d "$QT_PLUGINS/$d" ] && mkdir -p AppDir/usr/plugins/$d && cp -n "$QT_PLUGINS/$d"/*.so AppDir/usr/plugins/$d/
 done
-linuxdeploy-x86_64.AppImage --appdir AppDir --plugin qt --output appimage
+# Segunda pasada sin el plugin qt: solo resuelve dependencias (y RPATH) de lo copiado y crea la imagen.
+linuxdeploy-x86_64.AppImage --appdir AppDir \
+  --deploy-deps-only AppDir/usr/plugins/wayland-graphics-integration-client --output appimage
 ls -la "$B"/*.AppImage
