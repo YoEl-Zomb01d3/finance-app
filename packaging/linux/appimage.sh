@@ -16,5 +16,12 @@ export OUTPUT="Finanzas-x86_64.AppImage"
 export PATH="$T:$PATH" APPIMAGE_EXTRACT_AND_RUN=1
 cd "$B"
 linuxdeploy-x86_64.AppImage --appdir AppDir -d "$ROOT/packaging/linux/finanzas.desktop" \
-  -i "$ROOT/packaging/linux/finanzas-256.png" --icon-filename finanzas --plugin qt --output appimage
+  -i "$ROOT/packaging/linux/finanzas-256.png" --icon-filename finanzas --plugin qt
+# Wayland + OpenGL: linuxdeploy-plugin-qt no copia la integración EGL del cliente Wayland;
+# sin ella Qt no puede crear el contexto OpenGL en sesiones Wayland (GNOME, KDE, Hyprland…).
+QT_PLUGINS="$("${QMAKE:-qmake6}" -query QT_INSTALL_PLUGINS 2>/dev/null || qmake -query QT_INSTALL_PLUGINS)"
+for d in wayland-graphics-integration-client wayland-decoration-client wayland-shell-integration; do
+  [ -d "$QT_PLUGINS/$d" ] && mkdir -p AppDir/usr/plugins/$d && cp -n "$QT_PLUGINS/$d"/*.so AppDir/usr/plugins/$d/
+done
+linuxdeploy-x86_64.AppImage --appdir AppDir --plugin qt --output appimage
 ls -la "$B"/*.AppImage
