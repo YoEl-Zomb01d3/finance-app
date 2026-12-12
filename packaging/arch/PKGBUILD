@@ -1,0 +1,28 @@
+# Arch Linux, CachyOS, EndeavourOS, Manjaro…
+# Uso:  cd packaging/arch && makepkg -si
+pkgname=finanzas
+pkgver=1.2.0
+pkgrel=1
+pkgdesc="Finanzas personales: cuánto puedes gastar este mes (C++23 + Qt Quick + SQLite)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/YoEl-Zomb01d3/finance-app"
+license=('MIT')
+depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'hicolor-icon-theme')
+makedepends=('cmake' 'ninja')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cmake -S "finance-app-$pkgver" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build build
+}
+
+check() {
+  ctest --test-dir build --output-on-failure
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 "finance-app-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

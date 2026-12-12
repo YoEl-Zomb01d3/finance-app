@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Finanzas
+GenericName=Finanzas personales
+Comment=Cuánto puedo gastar este mes
+Exec=finanzas
+Icon=finanzas
+Terminal=false
+Categories=Office;Finance;
+Keywords=dinero;presupuesto;gastos;ahorro;
+StartupWMClass=finanzas
