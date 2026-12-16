@@ -8,6 +8,7 @@ set -eu
 
 REPO="YoEl-Zomb01d3/finance-app"
 URL="https://github.com/$REPO/releases/latest/download/Finanzas-x86_64.AppImage"
+SUMS="https://github.com/$REPO/releases/latest/download/SHA256SUMS.txt"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
 APP="$DATA/finanzas"
 BIN="$HOME/.local/bin"
@@ -29,8 +30,23 @@ TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT INT TERM
 
 say "Descargando la última versión…"
-if command -v curl >/dev/null 2>&1; then curl -fL --progress-bar -o "$TMP/Finanzas.AppImage" "$URL"
-else wget -q --show-progress -O "$TMP/Finanzas.AppImage" "$URL"; fi
+if command -v curl >/dev/null 2>&1; then
+  curl -fL --progress-bar -o "$TMP/Finanzas.AppImage" "$URL"
+  curl -fsSL -o "$TMP/SHA256SUMS.txt" "$SUMS"
+else
+  wget -q --show-progress -O "$TMP/Finanzas.AppImage" "$URL"
+  wget -q -O "$TMP/SHA256SUMS.txt" "$SUMS"
+fi
+
+# Seguridad: no ejecutar nada que no coincida con la huella SHA-256 publicada en el Release.
+say "Verificando la descarga…"
+command -v sha256sum >/dev/null 2>&1 || { echo "Falta 'sha256sum' (coreutils): no se puede verificar la descarga."; exit 1; }
+EXPECTED=$(awk '$2 == "Finanzas-x86_64.AppImage" || $2 == "*Finanzas-x86_64.AppImage" { print $1; exit }' "$TMP/SHA256SUMS.txt")
+ACTUAL=$(sha256sum "$TMP/Finanzas.AppImage" | cut -d' ' -f1)
+if [ -z "$EXPECTED" ] || [ "$EXPECTED" != "$ACTUAL" ]; then
+  echo "La descarga no coincide con la huella publicada (SHA256SUMS.txt). No se instaló nada."
+  exit 1
+fi
 chmod +x "$TMP/Finanzas.AppImage"
 
 say "Instalando en $APP…"
