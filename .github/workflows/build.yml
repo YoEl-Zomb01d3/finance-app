@@ -23,8 +23,8 @@ jobs:
   linux-appimage:
     runs-on: ubuntu-22.04          # glibc 2.35: el AppImage corre en distros de 2022 en adelante
     steps:
-      - uses: actions/checkout@v4
-      - uses: jurplel/install-qt-action@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
         with:
           version: ${{ env.QT_VERSION }}
           modules: qtwaylandcompositor
@@ -53,7 +53,7 @@ jobs:
           xvfb-run -a env -u QT_PLUGIN_PATH -u QML2_IMPORT_PATH -u QML_IMPORT_PATH -u LD_LIBRARY_PATH \
             QT_QPA_PLATFORM=xcb FINANZAS_SELFTEST=1 FINANZAS_SELFTEST_MAXMS=3000 FINANZAS_DB="$RUNNER_TEMP/test.db" \
             APPIMAGE_EXTRACT_AND_RUN=1 ./build-appimage/Finanzas-x86_64.AppImage
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: linux-appimage
           path: build-appimage/Finanzas-x86_64.AppImage
@@ -62,7 +62,7 @@ jobs:
     runs-on: ubuntu-latest
     container: fedora:latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Dependencias
         run: dnf install -y cmake ninja-build gcc-c++ rpm-build qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtsvg
       - name: Compilar, probar y empaquetar
@@ -72,7 +72,7 @@ jobs:
           ctest --test-dir build --output-on-failure
           FINANZAS_SELFTEST=1 FINANZAS_SELFTEST_MAXMS=2000 FINANZAS_DB=/tmp/test.db QT_QPA_PLATFORM=offscreen ./build/finanzas
           cd build && cpack -G RPM
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: fedora-rpm
           path: build/*.rpm
@@ -80,13 +80,13 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: jurplel/install-qt-action@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
         with:
           version: ${{ env.QT_VERSION }}
           arch: win64_msvc2022_64
           cache: true
-      - uses: ilammy/msvc-dev-cmd@v1
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
       - name: NSIS
         shell: pwsh
         run: if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) { choco install nsis -y --no-progress }
@@ -100,7 +100,7 @@ jobs:
           $env:PATH += ";C:\Program Files (x86)\NSIS"
           cd build
           cpack
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: windows
           path: |
@@ -114,13 +114,13 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: dist
           merge-multiple: true
       - name: Sumas de verificación
         run: cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           files: dist/*
           generate_release_notes: true

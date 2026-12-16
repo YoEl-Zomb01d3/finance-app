@@ -19,8 +19,30 @@ C++23 · Qt 6 Quick/QML · SQLite · 100 % local, sin cuentas ni nube
 
 ---
 
+## ¿Qué es Finanzas?
+
+La mayoría de apps de gastos te dicen **en qué gastaste**. Finanzas te dice **cuánto te queda para gastar**,
+hoy y en lo que resta del mes, sin que tengas que hacer cuentas.
+
+Para eso le cuentas una sola vez lo que ya sabes de tu mes: cuánto cobras, qué pagas siempre (alquiler,
+servicios, suscripciones), las cuotas de tu tarjeta y lo que quieres ahorrar. Con eso la app separa lo que
+ya está comprometido de lo que de verdad es tuyo para gastar, y lo reparte entre los días que faltan.
+
+**Cómo se usa en el día a día:**
+
+1. **Anotas un gasto en segundos.** Pulsas `Ctrl+K` y escribes como hablas: `35.50 almuerzo efectivo ayer`.
+   La app entiende el monto, la cuenta, la categoría y la fecha.
+2. **Miras la pantalla principal.** Ves cuánto puedes gastar hoy, cuánto te queda en el mes y si vas al
+   ritmo correcto o te estás pasando.
+3. **Antes de una compra grande, preguntas "¿me alcanza?".** El simulador te muestra cómo quedarían tus
+   próximos meses si pagas de una vez, si ahorras primero o si lo haces en cuotas.
+
+**Para quién es:** para quien quiere controlar su plata sin hojas de cálculo, sin crear cuentas y sin
+subir sus datos a ningún servidor. Todo queda guardado en tu computadora.
+
 ## Contenido
 
+- [¿Qué es Finanzas?](#qué-es-finanzas)
 - [Características](#características)
 - [Instalación](#instalación)
   - [Windows](#windows-1011)
@@ -44,16 +66,16 @@ C++23 · Qt 6 Quick/QML · SQLite · 100 % local, sin cuentas ni nube
 
 | | |
 |---|---|
-| **Puedes gastar** | Libre del mes = ingresos − gastos fijos − cuotas − compras planificadas − meta de ahorro; menos lo ya gastado. Monto por día y días restantes. |
-| **Ritmo** | Proyección a fin de mes extrapolando el gasto variable (desde el día 3). |
-| **Gasto diario** | Mapa de calor del mes (un cuadro por día), promedio, día más caro, días sin gastar. |
-| **Categorías** | Barra apilada, porcentajes y topes mensuales por categoría. |
-| **Proyección 12 meses** | Libre de cada mes futuro con fijos, cuotas y compras planificadas. |
-| **Tarjetas de crédito** | Criterio devengado, cuotas, cierre y vencimiento, deuda, línea disponible y pago estimado. |
-| **Planificar** | Simulador "¿me alcanza?": pagar de golpe, ahorrar por meses o en 3/6/12 cuotas. |
-| **Préstamos** | Lo que te deben y lo que debes por persona, abonos, vencimientos, historial. No cuentan como gasto. |
-| **Registro rápido** | `Ctrl+K` → `35.50 almuerzo efectivo ayer`: deduce monto, cuenta, categoría y fecha; aprende tus movimientos frecuentes (`Alt+1…9`). |
-| **Otros** | Deshacer, búsqueda, exportar CSV (UTF-8, `;`), copia de seguridad en caliente, tema oscuro/claro, diseño responsivo (640 px → 4K). |
+| **Puedes gastar** | Lo que te queda libre este mes después de tus pagos fijos, cuotas, compras planificadas y ahorro, menos lo que ya gastaste. También cuánto te toca por día y cuántos días faltan. |
+| **Ritmo** | A partir del día 3, te avisa cómo terminarías el mes si sigues gastando igual que hasta ahora. |
+| **Gasto diario** | Un calendario con un cuadro por día, más oscuro cuanto más gastaste. Muestra tu promedio, tu día más caro y los días en que no gastaste nada. |
+| **Categorías** | En qué se va tu plata (comida, transporte…), en porcentajes. Puedes ponerle un tope a cada una. |
+| **Próximos 12 meses** | Cuánto tendrás libre cada mes del próximo año, contando tus pagos fijos, cuotas y compras planificadas. |
+| **Tarjetas de crédito** | Cada compra cuenta en el mes en que la haces, no cuando pagas la tarjeta. Ves tu deuda, la línea disponible, las fechas de cierre y de pago, y cuánto pagarás. |
+| **Planificar** | El simulador "¿me alcanza?": compara pagar algo de una vez, ahorrar unos meses antes o pagarlo en 3, 6 o 12 cuotas. |
+| **Préstamos** | Lo que te deben y lo que debes, persona por persona, con abonos y fechas límite. No se mezclan con tus gastos. |
+| **Registro rápido** | `Ctrl+K` y escribes `35.50 almuerzo efectivo ayer`. La app reconoce el monto, la cuenta, la categoría y la fecha, y recuerda lo que más registras para que lo repitas con `Alt+1…9`. |
+| **Otros** | Deshacer, búsqueda, exportar a Excel (CSV), copia de seguridad con la app abierta, tema oscuro o claro, y se adapta a cualquier tamaño de pantalla. |
 
 <table>
 <tr>
@@ -98,8 +120,9 @@ Get-FileHash .\Finanzas-1.2.0-win64.exe -Algorithm SHA256   # compáralo con SHA
 curl -fsSL https://raw.githubusercontent.com/YoEl-Zomb01d3/finance-app/main/install.sh | sh
 ```
 
-Sin `sudo`. Descarga el AppImage más reciente, lo extrae en `~/.local/share/finanzas` (no necesita FUSE),
-crea el comando `finanzas`, el ícono y la entrada del menú. Para actualizar, vuelve a ejecutarlo.
+Sin `sudo`. Descarga el AppImage más reciente y comprueba que coincida con `SHA256SUMS.txt`; si no
+coincide, no instala nada. Luego lo extrae en `~/.local/share/finanzas` (no necesita FUSE) y crea el
+comando `finanzas`, el ícono y la entrada del menú. Para actualizar, vuelve a ejecutarlo.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/YoEl-Zomb01d3/finance-app/main/install.sh | sh -s -- --uninstall
